@@ -53,13 +53,12 @@ const country_rows = [
   const root = document.documentElement;
   const storageKey = 'theme';
   const btn = document.getElementById('themeToggle'); // may be null
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
 
   const safeSet = (el, attr, val) => { if (el) el.setAttribute(attr, val); };
 
   const getStored = () => {
-    try { return localStorage.getItem(storageKey) || 'auto'; }
-    catch { return 'auto'; }
+    try { return localStorage.getItem(storageKey) === 'dark' ? 'dark' : 'light'; }
+    catch { return 'light'; }
   };
 
   const setStored = (mode) => {
@@ -68,28 +67,17 @@ const country_rows = [
 
   // Apply chosen mode to the document
   const apply = (mode, {fromStorage=false} = {}) => {
-    if (mode === 'auto') {
-      // Remove explicit theme; let media query drive it
-      root.removeAttribute('data-theme');
-      // Hint to UA for form controls, etc.
-      root.style.colorScheme = media.matches ? 'dark' : 'light';
-      safeSet(btn, 'aria-pressed', 'mixed');
-      safeSet(btn, 'data-mode', 'auto');
-      safeSet(btn, 'title', 'Theme: Auto');
-    } else {
-      root.setAttribute('data-theme', mode);         // 'light' or 'dark'
-      root.style.colorScheme = mode;
-      safeSet(btn, 'aria-pressed', String(mode === 'dark'));
-      safeSet(btn, 'data-mode', mode);
-      safeSet(btn, 'title', `Theme: ${mode[0].toUpperCase()+mode.slice(1)}`);
-    }
-    if (!fromStorage) setStored(mode);
+    const nextMode = mode === 'dark' ? 'dark' : 'light';
+    const label = nextMode === 'dark' ? 'Dark' : 'Light';
+    root.setAttribute('data-theme', nextMode);
+    root.style.colorScheme = nextMode;
+    safeSet(btn, 'aria-pressed', String(nextMode === 'dark'));
+    safeSet(btn, 'data-mode', nextMode);
+    safeSet(btn, 'title', `Theme: ${label}`);
+    safeSet(btn, 'aria-label', `Theme: ${label}. Click to change theme.`);
+    if (btn) btn.textContent = label;
+    if (!fromStorage) setStored(nextMode);
   };
-
-  // React to OS theme changes when in auto
-  media.addEventListener?.('change', () => {
-    if (getStored() === 'auto') apply('auto', {fromStorage:true});
-  });
 
   // Initial paint
   apply(getStored(), {fromStorage:true});
@@ -97,7 +85,7 @@ const country_rows = [
   // Click to cycle: auto → light → dark → auto
   btn?.addEventListener('click', () => {
     const current = getStored();
-    const next = current === 'auto' ? 'light' : current === 'light' ? 'dark' : 'auto';
+    const next = current === 'light' ? 'dark' : 'light';
     apply(next);
   });
 })();
@@ -130,38 +118,46 @@ steps.forEach(s => io.observe(s));
 function initHero(){
   const container = document.querySelector('#hero .hero-visual');
   const images = [
-    'images/stripes.jpg', 'images/flood.jpg', 'images/wildfire.jpg'  ];
+    'images/stripes.jpg', 'images/flood.jpg', 'images/wildfire.jpg'
+  ];
   images.forEach((src, idx) => {
     const img = document.createElement('img');
     img.src = src; img.loading = 'lazy'; img.alt = '';
     if(idx === 0) img.classList.add('active');
     container?.appendChild(img);
   });
-  let current = 0; const imgs = container?.querySelectorAll('img') || [];
-  function advance(){
+  let current = 0;
+  const imgs = Array.from(container?.querySelectorAll('img') || []);
+  const tabs = Array.from(document.querySelectorAll('#hero .hero-captions [data-emotion]'));
+  const texts = Array.from(document.querySelectorAll('#hero .hero-caption-texts [data-emotion]'));
+
+  function setHeroFrame(index){
     if(!imgs.length) return;
-    imgs[current].classList.remove('active');
-    current = (current + 1) % imgs.length;
-    imgs[current].classList.add('active');
+    current = ((index % imgs.length) + imgs.length) % imgs.length;
+    imgs.forEach((img, ix) => img.classList.toggle('active', ix === current));
+    tabs.forEach((tab, ix) => {
+      const active = ix === current;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    texts.forEach((text, ix) => { text.hidden = ix !== current; });
   }
+
+  function advance(){
+    setHeroFrame(current + 1);
+  }
+
+  tabs.forEach((tab, ix) => {
+    tab.addEventListener('click', () => setHeroFrame(ix));
+  });
+
+  setHeroFrame(0);
+
   let timer; 
   stepCallbacks.set('hero', (state) => {
     if(state === 'enter'){
-      const caps = document.querySelectorAll('#hero .hero-captions p');
-      const texts = document.querySelectorAll('#hero .hero-caption-texts p');
-      let ix = 0; caps.forEach(c=>c.classList.remove('active'));
-      texts.forEach(t=>t.style.display = 'none');
-      const spin = () => {
-        caps.forEach(c=>c.classList.remove('active'));
-        texts.forEach(t=>t.style.display = 'none');
-        if(caps.length && texts.length){
-          caps[ix%caps.length].classList.add('active');
-          texts[ix%texts.length].style.display = 'block';
-          ix++;
-        }
-      };
-      spin();
-      timer = setInterval(()=>{ advance(); spin(); }, 4200);
+      clearInterval(timer);
+      timer = setInterval(advance, 4200);
     } else {
       clearInterval(timer);
     }
@@ -760,11 +756,9 @@ initBarPlot('dot-plot');    // reuse your existing container
 
 
   stepCallbacks.set('media-types', (state)=>{
-    if(state==='enter'){
-      dotEl.style.opacity = '1';
-      const height = stackedEl.clientHeight;
-      blocks.transition().duration(900).attr('y', (_,i)=> i%2===0 ? 20 : height-60);
-    } else { dotEl.style.opacity = '0.9'; }
+    const active = state === 'enter';
+    stackedEl?.classList.toggle('is-active', active);
+    document.getElementById('dot-plot')?.classList.toggle('is-active', active);
   });
 
   
@@ -1161,6 +1155,7 @@ function initTreemap(){
   // Keep your before/after toggle
   const ba = document.getElementById('before-after');
   stepCallbacks.set('modalities', (state)=>{
+    if (!ba) return;
     if (state === 'enter') ba.classList.add('active'); else ba.classList.remove('active');
   });
 }
@@ -1726,8 +1721,106 @@ plotSections.forEach(p => {
   if (el) observer.observe(el);
 });
 
+function initStoryUI(){
+  const progress = document.getElementById('readingProgress');
+  const navLinks = Array.from(document.querySelectorAll('[data-section-link]'));
+  const storySections = Array.from(document.querySelectorAll('main section[id]'));
+
+  function updateProgress(){
+    if (!progress) return;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    progress.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  const navObserver = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    navLinks.forEach(link => {
+      const active = link.dataset.sectionLink === visible.target.id;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }, { threshold: [0.35, 0.55, 0.75] });
+
+  storySections.forEach(section => navObserver.observe(section));
+
+  const panelCopy = {
+    pubs: {
+      all: '<strong>Takeaway:</strong> The timeline shows slow accumulation until the field accelerates in the 2020s.',
+      recent: '<strong>Takeaway:</strong> 63 of 124 publications appear from 2020 to 2024, so the latest platform shifts matter a lot.'
+    },
+    media: {
+      overview: '<strong>Takeaway:</strong> Traditional media remains the largest research focus, which makes long-running newspaper and broadcast evidence easier to compare.',
+      social: '<strong>Takeaway:</strong> Twitter/X and Instagram dominate social-media studies, while TikTok and Reddit are still thinly represented.'
+    },
+    modalities: {
+      unimodal: '<strong>Takeaway:</strong> Still images are the most common unit of analysis, making them the field&rsquo;s clearest baseline.',
+      multimodal: '<strong>Takeaway:</strong> Image-plus-text studies are common, but richer combinations with video and audio remain rare.'
+    },
+    countries: {
+      rank: '<strong>Takeaway:</strong> Ranking the countries makes the US, UK, and Germany concentration easy to see.',
+      map: '<strong>Takeaway:</strong> The map gives a broader view of reach, including countries that appear only once or twice.'
+    },
+    challenge: {
+      access: '<strong>Next step:</strong> Document API limits and platform sampling bias so future reviews can compare evidence quality.',
+      methods: '<strong>Next step:</strong> Pair close reading with computational approaches that are transparent, multilingual, and validated.',
+      misinfo: '<strong>Next step:</strong> Study visual attacks on climate solutions, not only denial of climate science.',
+      global: '<strong>Next step:</strong> Build more participatory research with Global South and Indigenous communities.'
+    }
+  };
+
+  const chartFocus = {
+    media: {
+      overview: ['stacked-bar'],
+      social: ['dot-plot']
+    },
+    countries: {
+      rank: ['country-bars'],
+      map: ['world-map']
+    }
+  };
+
+  function updatePanel(target, key){
+    document.querySelectorAll(`[data-insight-panel="${target}"]`).forEach(panel => {
+      panel.classList.toggle('active', panel.dataset.panelKey === key);
+    });
+
+    const ids = chartFocus[target]?.[key];
+    if (ids) {
+      Object.values(chartFocus[target]).flat().forEach(id => {
+        document.getElementById(id)?.classList.toggle('is-emphasized', ids.includes(id));
+      });
+    }
+  }
+
+  document.querySelectorAll('[data-panel-target][data-panel-key]').forEach(button => {
+    const target = button.dataset.panelTarget;
+    const key = button.dataset.panelKey;
+    const group = Array.from(document.querySelectorAll(`[data-panel-target="${target}"]`));
+
+    button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+    button.addEventListener('click', () => {
+      group.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      updatePanel(target, key);
+    });
+  });
+}
+
 // Remove direct calls from DOMContentLoaded for scroll-activated plots
 window.addEventListener('DOMContentLoaded', () => {
+  initStoryUI();
   initHero();
   // initPubs();
   // initMedia();
@@ -1735,9 +1828,6 @@ window.addEventListener('DOMContentLoaded', () => {
   // initTreemap();
   // initCountryBars();
   // initCountryChoropleth('world-map', { metric: 'percent' });
-  initChallenges();
-  initFinal();
-  initPieChart();
 });
 
 // Tooltip helpers
@@ -1748,18 +1838,3 @@ function ensureTooltip(){
 }
 function showTooltip(tip, html, x, y){ tip.innerHTML = html; tip.style.left = x+'px'; tip.style.top = y+'px'; tip.classList.add('show'); }
 function hideTooltip(){ const tip = document.querySelector('.tooltip'); if(tip) tip.classList.remove('show'); }
-
-document.addEventListener('DOMContentLoaded', function() {
-  const captions = document.querySelectorAll('.hero-captions p');
-  const texts = document.querySelectorAll('.hero-caption-texts p');
-  captions.forEach(caption => {
-    caption.addEventListener('click', () => {
-      texts.forEach(p => p.style.display = 'none');
-      const emotion = caption.getAttribute('data-emotion');
-      const match = document.querySelector('.hero-caption-texts p[data-emotion="' + emotion + '"]');
-      if (match) match.style.display = 'block';
-    });
-  });
-});
-
-

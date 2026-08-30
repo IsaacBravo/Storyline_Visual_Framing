@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="auto">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,184 +8,278 @@
     <link rel="preload" href="styles.css" as="style">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <script defer src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
     <script defer src="main.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header" role="banner">
-        <h1>Visualizing Climate Change in the Media 🌍</h1>
-        <p class="tagline">What we study, what we miss, and what comes next</p>
-        <button id="themeToggle" aria-pressed="false" aria-label="Toggle dark mode">🌓</button>
+        <div class="header-main">
+            <a class="brand" href="#intro" aria-label="Visualizing Climate Change in the Media home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>Climate Visuals Review</span>
+            </a>
+            <nav class="story-nav" aria-label="Story sections">
+                <a href="#hero" data-section-link="hero">Visuals</a>
+                <a href="#pubs" data-section-link="pubs">Boom</a>
+                <a href="#media-types" data-section-link="media-types">Media</a>
+                <a href="#methods" data-section-link="methods">Methods</a>
+                <a href="#modalities" data-section-link="modalities">Data</a>
+                <a href="#countries" data-section-link="countries">Places</a>
+                <a href="#challenges" data-section-link="challenges">Next</a>
+            </nav>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Change color theme"></button>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+            <span id="readingProgress"></span>
+        </div>
     </header>
 
     <main id="main">
-
-    <section id="hero" class="plot-card" aria-labelledby="hero-title">
-        <p class="hero-description">Visual communication plays a critical role in shaping public perceptions of climate change. Based on a systematic review of 124 studies published between 2005 and 2024, this storyline highlights the major trends, gaps, and challenges in research on climate change visuals across media, providing context for the abstract that follows.</p>
-        <br>
-        <p> 
-           <strong>Abstract:</strong>
-           Climate change visualizations in the media play a crucial role in conveying information, raising awareness, and motivating action. This combines systematic and scoping literature review (2005 – 2024) with content analysis to analyse current research on climate change visualisations of traditional and digital media. Findings show that most existing research concentrates on traditional media with limited focus on social media and a predominance of studies focused on Western countries. Framing theory emerges as the predominant theoretical framework, especially in qualitative studies. By analysing and comparing a large corpus of scientific studies, we identify predominant topics, methodologies, and gaps, while highlighting key challenges and implications for future research.</p>
-        <br>
-        <p class="hero-description2">
-            <strong>Citation:</strong>
-            (Under Review) Isaac Bravo, Katharina Prasse, Stefanie Walter, Margret Keuper. (2025). Visualizing Climate Change in the
-            Media: A Systematic Literature Review, Challenges, and Future Research. Annals of the International Communication Association.
-            <br>
-        </p>
-    </section>
-
-        <section id="hero" class="step" aria-labelledby="hero-title">
-                    <div style="display: contents">
-                            <div class="hero-visual" aria-hidden="true"></div>
-                            <div class="hero-text">
-                                <h2 id="hero-title">1. Visuals aren’t just decoration ➡️ They drive emotions</h2>
-                                <p class="step-copy">💡Visuals increase emotional engagement and can motivate action.</p>
-                                <p class="step-copy">📌Iconic formats spread widely and anchor public understanding.</p>
-                                <br>
-                                <div class="hero-captions" role="group" aria-label="Emotion captions">
-                                    <p data-emotion="warming" aria-live="polite">Warming Stripes</p>
-                                    <p data-emotion="urgency" aria-live="polite">Wildfires</p>
-                                    <p data-emotion="hope" aria-live="polite">Deforestation</p>
-                                </div>
-                                <div class="hero-caption-texts">
-                                    <p data-emotion="warming" style="display:none;">Source: Hawkins, E. (2018). Warming Stripes [Digital image].</p>
-                                    <p data-emotion="urgency" style="display:none;">Source: Photo by <a href="https://unsplash.com/@mattpalmer?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Matt Palmer</a> on <a href="https://unsplash.com/photos/brown-and-green-grass-field-near-body-of-water-under-cloudy-sky-during-daytime-K5KmnZHv1Pg?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>.</p>
-                                    <p data-emotion="hope" style="display:none;">Source: Photo by <a href="https://unsplash.com/@mattpalmer?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Matt Palmer</a> on <a href="https://unsplash.com/photos/brown-and-green-grass-field-near-body-of-water-under-cloudy-sky-during-daytime-K5KmnZHv1Pg?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>.</p>
-                                </div>
-                            </div>
+        <section id="intro" class="intro-section" aria-labelledby="intro-title">
+            <div class="intro-copy">
+                <p class="eyebrow">Systematic literature review, 2005-2024</p>
+                <h1 id="intro-title">How climate change becomes visible in the media</h1>
+                <p class="lede">A guided look at what researchers study, where the evidence clusters, and which visual media remain under-examined.</p>
+                <dl class="metric-grid" aria-label="Key review metrics">
+                    <div>
+                        <dt>Studies</dt>
+                        <dd>124</dd>
                     </div>
+                    <div>
+                        <dt>Period</dt>
+                        <dd class="period-value">2005-2024</dd>
+                    </div>
+                    <div>
+                        <dt>Recent work</dt>
+                        <dd>51%</dd>
+                    </div>
+                </dl>
+                <details class="abstract-drawer">
+                    <summary>Read the abstract and citation</summary>
+                    <p>Climate change visualizations in the media play a crucial role in conveying information, raising awareness, and motivating action. This combined systematic and scoping literature review with content analysis to analyse current research on climate change visualisations in traditional and digital media.</p>
+                    <p>Findings show that existing research concentrates on traditional media, has limited focus on social media, and predominantly studies Western countries. Framing theory emerges as the predominant theoretical framework, especially in qualitative studies.</p>
+                    <p><strong>Citation:</strong> Isaac Bravo, Katharina Prasse, Stefanie Walter, Margret Keuper. (2025). Visualizing Climate Change in the Media: A Systematic Literature Review, Challenges, and Future Research. Annals of the International Communication Association. Under review.</p>
+                </details>
+            </div>
+            <aside class="article-preview" aria-labelledby="article-preview-title">
+                <div class="article-preview-header">
+                    <h2 id="article-preview-title">Current article</h2>
+                    <a href="https://academic.oup.com/anncom/advance-article/doi/10.1093/anncom/wlag011/8554293" target="_blank" rel="noreferrer">Open article</a>
+                </div>
+                <iframe
+                    title="Visualizing climate change in the media article"
+                    src="https://drive.google.com/file/d/1Du_yKY5jQWC_x_2iEYChfNitgb_DEAxY/preview?usp=sharing"
+                    loading="lazy">
+                </iframe>
+            </aside>
+        </section>
+
+        <section id="hero" class="step visual-step" aria-labelledby="hero-title">
+            <div class="visual-column">
+                <div class="hero-visual" aria-label="Rotating examples of climate change visuals"></div>
+            </div>
+            <div class="story-copy">
+                <p class="section-kicker">1 / Visual Framing</p>
+                <h2 id="hero-title">Visuals are not decoration. They carry emotional force.</h2>
+                <p class="step-copy">Images can make climate change feel close, urgent, and politically meaningful. They also shape which risks, solutions, and communities audiences remember.</p>
+                <div class="hero-captions" role="tablist" aria-label="Visual examples">
+                    <button type="button" class="emotion-tab" data-emotion="warming">Warming stripes</button>
+                    <button type="button" class="emotion-tab" data-emotion="urgency">Floods</button>
+                    <button type="button" class="emotion-tab" data-emotion="hope">Wildfires</button>
+                </div>
+                <div class="hero-caption-texts insight-panel" aria-live="polite">
+                    <p data-emotion="warming">
+                        Warming stripes compress long-term temperature change into a pattern audiences can recognize quickly.
+                        <span class="image-source">Source: Ed Hawkins (2018), Warming Stripes.</span>
+                    </p>
+                    <p data-emotion="urgency" hidden>
+                        Disaster photographs turn abstract climate risk into immediate lived experience.
+                        <span class="image-source">Source: local project image, <code>images/flood.jpg</code>.</span>
+                    </p>
+                    <p data-emotion="hope" hidden>
+                        Impact imagery needs context so audiences see both risk and possible response.
+                        <span class="image-source">Source: Photo by <a href="https://unsplash.com/@mattpalmer?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash">Matt Palmer</a> on <a href="https://unsplash.com/photos/brown-and-green-grass-field-near-body-of-water-under-cloudy-sky-during-daytime-K5KmnZHv1Pg?utm_content=creditCopyText&amp;utm_medium=referral&amp;utm_source=unsplash">Unsplash</a>.</span>
+                    </p>
+                </div>
+            </div>
         </section>
 
         <section id="pubs" class="step" aria-labelledby="pubs-title">
-            <div style="display: contents">
-                <div class="pubs-visual" aria-hidden="true">
-                    <div class="chart" id="pubs-chart" role="img" aria-label="Yearly paper counts with 2020-2024 highlighted"></div>
-                    <div class="annotation" id="pubs-annotations" aria-hidden="true"></div>
+            <div class="visual-column">
+                <div class="chart-toolbar" aria-label="Publication chart views">
+                    <button type="button" class="segmented-button active" data-panel-target="pubs" data-panel-key="all">All years</button>
+                    <button type="button" class="segmented-button" data-panel-target="pubs" data-panel-key="recent">Recent boom</button>
                 </div>
-                <div class="pubs-text">
-                    <h2 id="pubs-title">2. The research boom is recent</h2>
-                    <p class="step-copy">💡124 publications published between 2005 to 2024, more than half (n = 63, 51%) have been published over the last five years.</p>
-                    <p class="step-copy">📌Notably, social media studies reached their highest number of publications to date in 2024 (n=20), representing a 42.9% increase from 2023 and underscoring the growing importance of digital platforms in shaping visual discourse on climate change.</p>
+                <div class="chart" id="pubs-chart" role="img" aria-label="Yearly paper counts with 2020 to 2024 highlighted"></div>
+                <div class="annotation" id="pubs-annotations" aria-hidden="true"></div>
+                <p class="chart-note">Hover or focus marks in the charts for exact values where available.</p>
+            </div>
+            <div class="story-copy">
+                <p class="section-kicker">2 / Publication Timeline</p>
+                <h2 id="pubs-title">The research boom is recent.</h2>
+                <p class="step-copy">More than half of the reviewed publications appeared from 2020 to 2024.</p>
+                <div class="insight-stack" data-insight-group="pubs" aria-live="polite">
+                    <div class="insight-panel tone-teal active" data-insight-panel="pubs" data-panel-key="all">
+                        <strong>Takeaway:</strong> The timeline shows slow accumulation until the field accelerates in the 2020s.
+                    </div>
+                    <div class="insight-panel tone-amber" data-insight-panel="pubs" data-panel-key="recent">
+                        <strong>Takeaway:</strong> 63 of 124 publications appear from 2020 to 2024, so the latest platform shifts matter a lot.
+                    </div>
                 </div>
             </div>
         </section>
 
         <section id="media-types" class="step" aria-labelledby="media-title">
-            <div style="display: contents">
-                <div class="pubs-visual" aria-hidden="true">
-                    <div class="chart" id="stacked-bar" role="img" aria-label="100% stacked bar of media types"></div>
-                    <div class="chart" id="dot-plot" role="img" aria-label="Dot plot of social platform coverage"></div>
-                    <!--<div id="pie-chart" class="chart" role="img" aria-label="Animated pie chart of media types"></div>-->
+            <div class="visual-column stacked-visuals">
+                <div class="chart-toolbar" aria-label="Media evidence views">
+                    <button type="button" class="segmented-button active" data-panel-target="media" data-panel-key="overview">Overview</button>
+                    <button type="button" class="segmented-button" data-panel-target="media" data-panel-key="social">Social platforms</button>
                 </div>
-                <div class="pubs-text">
-                    <h2 id="pubs-title">3. What we study (and what we don’t)</h2>
-                    <p class="step-copy">💡Research focuses on Traditional Media.</p>
-                    <p class="step-copy">📌Social Media is still less explored.</p>
-                    <p class="step-copy">🚩Within social, most attention goes to Twitter (31.7%) and Instagram (26.7%); TikTok and Reddit lag.</p>
-                    <p class="step-copy">🎯Studies that compare traditional + social are rare (~4.9%)</p>
+                <div class="chart chart-half" id="stacked-bar" role="img" aria-label="Share of studies by media type"></div>
+                <div class="chart chart-half" id="dot-plot" role="img" aria-label="Social platform coverage by share of studies"></div>
+            </div>
+            <div class="story-copy">
+                <p class="section-kicker">3 / Media Coverage</p>
+                <h2 id="media-title">Research still leans toward traditional media.</h2>
+                <p class="step-copy">Traditional outlets dominate the evidence base. Social media is growing, but coverage is uneven across platforms.</p>
+                <div class="insight-stack" data-insight-group="media" aria-live="polite">
+                    <div class="insight-panel tone-teal active" data-insight-panel="media" data-panel-key="overview">
+                        <strong>Takeaway:</strong> Traditional media remains the largest research focus, which makes long-running newspaper and broadcast evidence easier to compare.
+                    </div>
+                    <div class="insight-panel tone-coral" data-insight-panel="media" data-panel-key="social">
+                        <strong>Takeaway:</strong> Twitter/X and Instagram dominate social-media studies, while TikTok and Reddit are still thinly represented.
+                    </div>
                 </div>
             </div>
         </section>
 
         <section id="methods" class="step" aria-labelledby="methods-title">
-            <div style="display: contents">
-                <div class="pubs-visual" aria-hidden="true">
-                    <div class="chart" id="circle-packing" role="img" aria-label="Circle packing of research approaches"></div>
-                </div>
-                <div class="methods-text">
-                    <h2 id="pubs-title">4. Methods used in the research area</h2>
-                    <p class="step-copy">💡Qualitative research dominates; scale is the exception, but not the rule.</p>
-                    <p class="step-copy">📌Manual content analysis is the single most used technique.</p>
+            <div class="visual-column">
+                <div class="chart" id="circle-packing" role="img" aria-label="Circle packing chart of research approaches"></div>
+            </div>
+            <div class="story-copy">
+                <p class="section-kicker">4 / Methods</p>
+                <h2 id="methods-title">Qualitative work dominates the research area.</h2>
+                <p class="step-copy">Manual content analysis is central to the field, while automated image classification appears rarely.</p>
+                <div class="insight-panel">
+                    <strong>Audience cue:</strong> This is a strength for interpretive depth, but a limitation for comparing visuals at platform scale.
                 </div>
             </div>
         </section>
-        
+
         <section id="modalities" class="step" aria-labelledby="modalities-title">
-            <div style="display: contents">
-                <div class="pubs-visual" aria-hidden="true">
-                    <div class="chart" id="treemap" role="img" aria-label="Treemap of modalities"></div>
+            <div class="visual-column">
+                <div class="chart-toolbar" aria-label="Modality views">
+                    <button type="button" class="segmented-button active" data-panel-target="modalities" data-panel-key="unimodal">Unimodal</button>
+                    <button type="button" class="segmented-button" data-panel-target="modalities" data-panel-key="multimodal">Multimodal</button>
                 </div>
-                <div class="methods-text">
-                    <h2 id="modalities-title">5. What we "see" in our data</h2>
-                    <p class="step-copy">💡Images are the main unit (59.7%) vs videos (11.0%).</p>
-                    <p class="step-copy">📌Nearly 48% of studies are multimodal, and images+text is the dominant combo (41.1%).</p>
+                <div class="chart" id="treemap" role="img" aria-label="Treemap of visual and multimodal data types"></div>
+            </div>
+            <div class="story-copy">
+                <p class="section-kicker">5 / Data Modalities</p>
+                <h2 id="modalities-title">Most studies still begin with images.</h2>
+                <p class="step-copy">Images are the most common unit of analysis, while video and richer multimodal combinations are less common.</p>
+                <div class="insight-stack" data-insight-group="modalities" aria-live="polite">
+                    <div class="insight-panel tone-teal active" data-insight-panel="modalities" data-panel-key="unimodal">
+                        <strong>Takeaway:</strong> Still images are the most common unit of analysis, making them the field's clearest baseline.
+                    </div>
+                    <div class="insight-panel tone-blue" data-insight-panel="modalities" data-panel-key="multimodal">
+                        <strong>Takeaway:</strong> Image-plus-text studies are common, but richer combinations with video and audio remain rare.
+                    </div>
                 </div>
             </div>
         </section>
 
         <section id="countries" class="step" aria-labelledby="countries-title">
-            <div style="display: contents">
-                <div class="pubs-visual" aria-hidden="true">
-                    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-                    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-                    <div class="chart" id="country-bars" role="img" aria-label="Bubble cartogram of countries studied"></div>
-                    <div class="chart" id="world-map" role="img" aria-label="Bubble cartogram of countries studied"></div>
+            <div class="visual-column stacked-visuals">
+                <div class="chart-toolbar" aria-label="Geography chart views">
+                    <button type="button" class="segmented-button active" data-panel-target="countries" data-panel-key="rank">Ranked list</button>
+                    <button type="button" class="segmented-button" data-panel-target="countries" data-panel-key="map">Map</button>
                 </div>
-                <div class="methods-text">
-                    <h2 id="countries-title">6. Who gets represented</h2>
-                    <p class="step-copy">💡Most studied countries: US (17.4%), UK (13.8%), Germany (9.6%)—a clear Global-North skew across 48 countries total.</p>
-                    <p class="step-copy">📌Author affiliations also cluster in the US/UK/DE.</p>
+                <div class="chart chart-half" id="country-bars" role="img" aria-label="Ranked bar chart of countries studied"></div>
+                <div class="chart chart-half" id="world-map" role="img" aria-label="World map showing countries represented in the review"></div>
+            </div>
+            <div class="story-copy">
+                <p class="section-kicker">6 / Geography</p>
+                <h2 id="countries-title">The evidence base has a Global North skew.</h2>
+                <p class="step-copy">The United States, United Kingdom, and Germany appear most often among studied countries.</p>
+                <div class="insight-stack" data-insight-group="countries" aria-live="polite">
+                    <div class="insight-panel tone-amber active" data-insight-panel="countries" data-panel-key="rank">
+                        <strong>Takeaway:</strong> Ranking the countries makes the US, UK, and Germany concentration easy to see.
+                    </div>
+                    <div class="insight-panel tone-teal" data-insight-panel="countries" data-panel-key="map">
+                        <strong>Takeaway:</strong> The map gives a broader view of reach, including countries that appear only once or twice.
+                    </div>
                 </div>
             </div>
         </section>
 
-
-        <section id="challenges" class="step fancy" aria-labelledby="challenges-title">
-            <div style="display: contents">
-                <h2 id="challenges-title">7. Challenges &amp; Next Steps</h2>
-
-                <!-- Split-screen comparison (unchanged) 
-                <div class="split-panel" id="split-panel" role="group" aria-label="Split-screen comparison panel"></div> -->
-
-                <!-- Challenge “badges” restyled as cards -->
-                <ul class="challenge-cards" aria-label="Challenge badges">
-                    <li class="challenge-card accent-green">
-                    <span class="emoji" aria-hidden="true">🔒</span>
-                    <div>
-                        <h4>Data access, APIs & platform bias</h4>
-                        <p>Limited APIs (esp. X/Twitter) constrain scale and comparability; datasets skew toward platforms that are easiest to scrape.</p>
-                    </div>
-                    </li>
-
-                    <li class="challenge-card accent-amber">
-                    <span class="emoji" aria-hidden="true">🧩</span>
-                    <div>
-                        <h4>Method fragmentation</h4>
-                        <p>Rich but narrow qualitative traditions vs. under-utilized computational pipelines; risk of model bias (English-centric vision/language models).</p>
-                    </div>
-                    </li>
-
-                    <li class="challenge-card accent-red">
-                    <span class="emoji" aria-hidden="true">❗</span>
-                    <div>
-                        <h4>Misinformation & solution-sabotage</h4>
-                        <p>2025 reporting highlights systematic misinformation efforts now targeting solutions (renewables, policy) as much as the science.</p>
-                    </div>
-                    </li>
-
-                    <li class="challenge-card accent-blue">
-                    <span class="emoji" aria-hidden="true">🌍</span>
-                    <div>
-                        <h4>Global bias</h4>
-                        <p>Under-studied geographies and stakeholders. Need more Global South/Indigenous contexts, and more participatory visuals.</p>
-                    </div>
-                    </li>
-                </ul>
-                    </div>
+        <section id="challenges" class="step final-step" aria-labelledby="challenges-title">
+            <div class="story-copy span-copy">
+                <p class="section-kicker">7 / What Comes Next</p>
+                <h2 id="challenges-title">The next research agenda is about access, scale, and representation.</h2>
+            </div>
+            <ul class="challenge-cards" aria-label="Research challenges and next steps">
+                <li>
+                    <button type="button" class="challenge-card accent-green active" data-panel-target="challenge" data-panel-key="access">
+                        <span class="challenge-icon" aria-hidden="true">API</span>
+                        <span>
+                            <strong>Data access and platform bias</strong>
+                            <small>Limited APIs constrain scale and comparability.</small>
+                        </span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="challenge-card accent-amber" data-panel-target="challenge" data-panel-key="methods">
+                        <span class="challenge-icon" aria-hidden="true">MIX</span>
+                        <span>
+                            <strong>Method fragmentation</strong>
+                            <small>Deep qualitative work and computational scale need stronger bridges.</small>
+                        </span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="challenge-card accent-red" data-panel-target="challenge" data-panel-key="misinfo">
+                        <span class="challenge-icon" aria-hidden="true">!</span>
+                        <span>
+                            <strong>Misinformation and solution sabotage</strong>
+                            <small>Visual misinformation now targets solutions as well as science.</small>
+                        </span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="challenge-card accent-blue" data-panel-target="challenge" data-panel-key="global">
+                        <span class="challenge-icon" aria-hidden="true">GEO</span>
+                        <span>
+                            <strong>Global representation</strong>
+                            <small>More Global South, Indigenous, and participatory contexts are needed.</small>
+                        </span>
+                    </button>
+                </li>
+            </ul>
+            <div class="insight-stack span-copy" data-insight-group="challenge" aria-live="polite">
+                <div class="insight-panel tone-green active" data-insight-panel="challenge" data-panel-key="access">
+                    <strong>Next step:</strong> Document API limits and platform sampling bias so future reviews can compare evidence quality.
+                </div>
+                <div class="insight-panel tone-amber" data-insight-panel="challenge" data-panel-key="methods">
+                    <strong>Next step:</strong> Pair close reading with computational approaches that are transparent, multilingual, and validated.
+                </div>
+                <div class="insight-panel tone-coral" data-insight-panel="challenge" data-panel-key="misinfo">
+                    <strong>Next step:</strong> Study visual attacks on climate solutions, not only denial of climate science.
+                </div>
+                <div class="insight-panel tone-blue" data-insight-panel="challenge" data-panel-key="global">
+                    <strong>Next step:</strong> Build more participatory research with Global South and Indigenous communities.
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer class="site-footer plot-card" role="contentinfo">
-        <p>© 2025 <strong>ClimateVisual Project</strong></p>
-        <p><em>Based on:</em> Isaac Bravo, Katharina Prasse, Stefanie Walter, Margret Keuper. (2025). Visualizing Climate Change in the
-Media: A Systematic Literature Review, Challenges, and Future Research. Annals of the International Communication Association <br>
-        <p><strong>Citation:</strong> Please cite the manuscript when using or sharing content from this site.</p>
-        <p><strong>Contact:</strong> <a href="mailto:isaac.bravo@tum.de">isaac.bravo@tum.de</a></p>
+    <footer class="site-footer" role="contentinfo">
+        <p><strong>ClimateVisual Project</strong> | Based on Bravo, Prasse, Walter, and Keuper (2025), under review.</p>
+        <p>Contact: <a href="mailto:isaac.bravo@tum.de">isaac.bravo@tum.de</a></p>
     </footer>
 </body>
 </html>
-
-
